@@ -598,7 +598,12 @@ impl CommonMarkViewerInternal {
                     HeadingLevel::H6 => 5,
                 });
 
-                quote!(egui_commonmark_backend::newline(ui);)
+                // Match the runtime renderer, including headings inside lists.
+                if self.line.should_not_start_newline_forced {
+                    TokenStream::new()
+                } else {
+                    quote!(egui_commonmark_backend::newline(ui);)
+                }
             }
             pulldown_cmark::Tag::BlockQuote(_) => {
                 self.is_blockquote = true;

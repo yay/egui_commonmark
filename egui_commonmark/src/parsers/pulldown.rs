@@ -1352,9 +1352,10 @@ impl CommonMarkViewerInternal {
                     vc.scroll_to_id_target_mut().take();
                 }
 
-                // Headings should always insert a newline even if it is at the start.
-                // Whether this is okay in all scenarios is a different question.
-                newline(ui);
+                // Headings need their own line even inside lists, unless already at the start.
+                if !self.line.should_not_start_newline_forced {
+                    newline(ui);
+                }
                 self.text_style.heading = Some(match level {
                     HeadingLevel::H1 => 0,
                     HeadingLevel::H2 => 1,
