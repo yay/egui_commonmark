@@ -1601,13 +1601,10 @@ impl CommonMarkViewerInternal {
                     self.content_origin_y,
                 );
 
-                #[cfg(feature = "regex")]
-                {
-                    if scrolled {
-                        self.want_scroll_to_active_match = false;
-                    }
-                    self.search_match_ys_scratch.extend(match_ys);
+                if scrolled {
+                    self.want_scroll_to_active_match = false;
                 }
+                self.search_match_ys_scratch.extend(match_ys);
             }
 
             if self.line.should_end_newline_forced {
